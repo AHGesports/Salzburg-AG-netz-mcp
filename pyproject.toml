@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salzburgnetz-mcp"
+version = "0.1.1"
+description = "Read-only Salzburg Netz meter analysis for Salzburg AG electricity customers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.29.0", "tzdata>=2024.1"]
+license = {file = "LICENSE"}
+authors = [{name="Arshia Hemati", email="arshia.hemati@gmail.com"}]
+keywords = ["mcp", "smart-meter", "salzburg", "electricity", "energy"]
+
+[project.urls]
+Homepage = "https://arshiahemati.com"
+Repository = "https://github.com/AHGesports/Salzburg-AG-netz-mcp"
+Issues = "https://github.com/AHGesports/Salzburg-AG-netz-mcp/issues"
+
+[project.scripts]
+salzburgnetz-mcp = "salzburgnetz_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

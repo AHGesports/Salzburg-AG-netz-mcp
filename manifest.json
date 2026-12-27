@@ -1,0 +1,103 @@
+{
+  "manifest_version": "0.4",
+  "name": "salzburgnetz-mcp",
+  "display_name": "Salzburg Netz Electricity",
+  "version": "0.1.1",
+  "description": "Read your own Salzburg Netz smart-meter data, including for Salzburg AG electricity customers.",
+  "author": {
+    "name": "Arshia Hemati",
+    "email": "arshia.hemati@gmail.com",
+    "url": "https://github.com/AHGesports"
+  },
+  "homepage": "https://arshiahemati.com",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/salzburgnetz_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "salzburgnetz-mcp"
+      ],
+      "env": {
+        "SALZBURG_API_KEY": "${user_config.api_key}",
+        "SALZBURG_CUSTOMER": "${user_config.customer}",
+        "SALZBURG_METER": "${user_config.meter}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "title": "Salzburg Netz API key",
+      "description": "Create your own API key in the Salzburg Netz Serviceportal.",
+      "type": "string",
+      "sensitive": true,
+      "required": true
+    },
+    "customer": {
+      "title": "Kundennummer (GPNR)",
+      "description": "Your 8-digit customer number, starting with 1.",
+      "type": "string",
+      "sensitive": true,
+      "required": true
+    },
+    "meter": {
+      "title": "Zählpunkt or Anlagennummer",
+      "description": "Your 33-character AT00 meter point or 10-digit 003 installation number.",
+      "type": "string",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "meter_status",
+      "description": "Check local credential configuration without fetching data."
+    },
+    {
+      "name": "daily_usage",
+      "description": "Daily kWh with coverage by OBIS register."
+    },
+    {
+      "name": "day_readings",
+      "description": "One day's reported meter intervals."
+    },
+    {
+      "name": "period_summary",
+      "description": "Period kWh totals with data quality diagnostics."
+    }
+  ],
+  "keywords": [
+    "Austria",
+    "Salzburg Netz",
+    "Salzburg AG",
+    "smart meter",
+    "electricity",
+    "energy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "long_description": "Independent read-only energy analysis for Salzburg Netz network users, including Salzburg AG electricity customers. Uses your own Salzburg Netz API key locally. Salzburg Netz is the network operator; Salzburg AG is an electricity supplier. No Salzburg AG account, bill, contract or tariff access. Not affiliated with either company.",
+  "icon": "icon.png",
+  "privacy_policies": [
+    "https://www.salzburgnetz.at/servicemenue/datenschutz.html",
+    "https://www.anthropic.com/legal/privacy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AHGesports/Salzburg-AG-netz-mcp"
+  },
+  "documentation": "https://github.com/AHGesports/Salzburg-AG-netz-mcp",
+  "support": "https://github.com/AHGesports/Salzburg-AG-netz-mcp/issues"
+}

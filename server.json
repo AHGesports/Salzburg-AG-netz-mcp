@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.arshiahemati/salzburgnetz-mcp",
+  "title": "Salzburg Netz Electricity",
+  "description": "Read Salzburg Netz meter data for Salzburg AG customers; no billing or tariff access.",
+  "version": "0.1.1",
+  "websiteUrl": "https://arshiahemati.com",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "salzburgnetz-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SALZBURG_API_KEY",
+          "description": "Your own Salzburg Netz API key.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SALZBURG_CUSTOMER",
+          "description": "Your own Salzburg Netz customer number.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "SALZBURG_METER",
+          "description": "Your own meter point or installation number.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/AHGesports/Salzburg-AG-netz-mcp",
+    "source": "github"
+  }
+}
